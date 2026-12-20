@@ -4,7 +4,8 @@
 build/
 install/
 log/
-
+# gif
+*.gif
 # C / C++ compiled files and CMake cache
 *.o
 *.so
