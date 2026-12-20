@@ -2,9 +2,7 @@
 
 ![4DOF Demo](/src/arm_4dof_description/docs/4dof-Recording.gif)
 
-Here are the step-by-step calculations for the 4dof-arm  (`link_1` to `link4`,`joint_1` to `joint_5` and the moving gripper jaws).
 
----
 
 <!-- ## 1. System Parameters
 
