@@ -388,17 +388,17 @@ ros2 run xacro xacro ~/arm_ws/src/arm_4dof_description/urdf/arm_4dof.urdf.xacro 
 ```bash
 check_urdf  ~/arm_ws/src/arm_4dof_description/urdf/arm_4dof.urdf
 ```
-![](/src/arm_4dof_description/docs/Screenshot%202026-12-20%20122257.png)
+![](/arm_4dof_description/docs/Screenshot%202026-12-20%20122257.png)
 ```bash
 # Optional: export kinematic graph PDF (from liburdfdom-tools)
 urdf_to_graphviz ~/arm_ws/src/arm_4dof_description/urdf/arm_4dof.urdf ~/arm_ws/src/arm_4dof_description/urdf/arm_4dof_graph
 ```
-![graph_pdf](/src/arm_4dof_description/urdf/arm_4dof_graph.pdf)
+![graph_pdf](/arm_4dof_description/urdf/arm_4dof_graph.pdf)
 
-📄 [Read the full PDF document](/src/arm_4dof_description/urdf/arm_4dof_graph.pdf)
+📄 [Read the full PDF document](/arm_4dof_description/urdf/arm_4dof_graph.pdf)
 
 
-<iframe src="/src/arm_4dof_description/urdf/arm_4dof_graph.pdf" width="100%" height="600px"></iframe>
+<iframe src="/arm_4dof_description/urdf/arm_4dof_graph.pdf" width="100%" height="600px"></iframe>
 
 
 ### Launch  ros2-package 
@@ -411,13 +411,13 @@ ros2 launch arm_4dof_description display_arm.launch.py
 <tr>
 <td width="50%">
 
-![Home Pose](/src/arm_4dof_description/docs/4dof-homePose.png)
+![Home Pose](/arm_4dof_description/docs/4dof-homePose.png)
 
 </td>
 <td width="50%">
 
 
-![Home Pose](/src/arm_4dof_description/docs/4dof-homePose-tf.png)
+![Home Pose](/arm_4dof_description/docs/4dof-homePose-tf.png)
 
 </td>
 </tr>
@@ -433,13 +433,13 @@ ros2 launch arm_4dof_description display_arm.launch.py
 <td width="50%">
 
 
-![Articulate Pose](/src/arm_4dof_description/docs/4dof-articulatePose.png)
+![Articulate Pose](/arm_4dof_description/docs/4dof-articulatePose.png)
 
 </td>
 <td width="50%">
 
 
-![Articulate Pose](/src/arm_4dof_description/docs/4dof-articulatePose-tf.png)
+![Articulate Pose](/arm_4dof_description/docs/4dof-articulatePose-tf.png)
 
 </td>
 </tr>
@@ -472,7 +472,7 @@ ros2 topic echo /tf_static --once
 ros2 run tf2_tools view_frames
 ```
 ### TF Frames
-![TF-Frame](/src/arm_4dof_description/docs/TF_frames.png)
+![TF-Frame](/arm_4dof_description/docs/TF_frames.png)
 
 
 
@@ -482,7 +482,7 @@ ros2 run tf2_tools view_frames
 ros2 rqt_graph 
 ```
 ### Node Graph
-![Node_graph](/src/arm_4dof_description/docs/ros_graph2.png)
+![Node_graph](/arm_4dof_description/docs/ros_graph2.png)
 #### Topui Graph 
 
-![Topic_graph](/src/arm_4dof_description/docs/ros_graph.png)
+![Topic_graph](/arm_4dof_description/docs/ros_graph.png)
