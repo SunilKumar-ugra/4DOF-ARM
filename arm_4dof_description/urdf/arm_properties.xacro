@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ======================================================================= -->
+  <!-- Shared mathematical constants and kinematic parameters for arm_4dof     -->
+  <!-- All lengths in meters, masses in kg, angles in radians, efforts in N*m  -->
+  <!-- ======================================================================= -->
+  <xacro:property name="half_pi" value="1.5707963267948966"/>
+
+  <!-- Base pedestal (base_link) -->
+  <xacro:property name="base_flange_radius"   value="0.140"/>
+  <xacro:property name="base_flange_height"   value="0.040"/>
+  <xacro:property name="base_column_radius"   value="0.090"/>
+  <xacro:property name="base_column_height"   value="0.140"/>
+  <xacro:property name="base_collar_radius"   value="0.098"/>
+  <xacro:property name="base_collar_height"   value="0.020"/>
+  <xacro:property name="base_total_height"    value="0.200"/>
+  <xacro:property name="base_mass"            value="6.50"/>
+
+  <!-- Waist turret (link_1) and joint_1 (waist yaw about +Z) -->
+  <xacro:property name="link1_turret_radius"  value="0.088"/>
+  <xacro:property name="link1_turret_height"  value="0.100"/>
+  <xacro:property name="link1_neck_radius"    value="0.046"/>
+  <xacro:property name="link1_neck_height"    value="0.060"/>
+  <xacro:property name="link1_total_height"   value="0.160"/>
+  <xacro:property name="link1_mass"           value="3.80"/>
+  <xacro:property name="j1_lower"             value="-3.14159"/>
+  <xacro:property name="j1_upper"             value="3.14159"/>
+  <xacro:property name="j1_effort"            value="100.0"/>
+  <xacro:property name="j1_velocity"          value="2.0"/>
+
+  <!-- Upper arm (link_2) and joint_2 (shoulder pitch about +Y) -->
+  <xacro:property name="link2_length"         value="0.400"/>
+  <xacro:property name="link2_radius"         value="0.048"/>
+  <xacro:property name="link2_hub_radius"     value="0.058"/>
+  <xacro:property name="link2_hub_width"      value="0.120"/>
+  <xacro:property name="link2_mass"           value="3.20"/>
+  <xacro:property name="j2_lower"             value="-1.5708"/>
+  <xacro:property name="j2_upper"             value="1.5708"/>
+  <xacro:property name="j2_effort"            value="80.0"/>
+  <xacro:property name="j2_velocity"          value="1.8"/>
+
+  <!-- Forearm (link_3) and joint_3 (elbow pitch about +Y) -->
+  <xacro:property name="link3_length"         value="0.350"/>
+  <xacro:property name="link3_radius"         value="0.040"/>
+  <xacro:property name="link3_hub_radius"     value="0.052"/>
+  <xacro:property name="link3_hub_width"      value="0.110"/>
+  <xacro:property name="link3_mass"           value="2.10"/>
+  <xacro:property name="j3_lower"             value="-2.0944"/>
+  <xacro:property name="j3_upper"             value="2.0944"/>
+  <xacro:property name="j3_effort"            value="50.0"/>
+  <xacro:property name="j3_velocity"          value="2.2"/>
+
+  <!-- Wrist pitch link (link_4) and joint_4 (wrist pitch about +Y) -->
+  <xacro:property name="link4_length"         value="0.120"/>
+  <xacro:property name="link4_radius"         value="0.034"/>
+  <xacro:property name="link4_hub_radius"     value="0.044"/>
+  <xacro:property name="link4_hub_width"      value="0.095"/>
+  <xacro:property name="link4_flange_radius"  value="0.042"/>
+  <xacro:property name="link4_flange_height"  value="0.015"/>
+  <xacro:property name="link4_mass"           value="0.90"/>
+  <xacro:property name="j4_lower"             value="-2.3562"/>
+  <xacro:property name="j4_upper"             value="2.3562"/>
+  <xacro:property name="j4_effort"            value="25.0"/>
+  <xacro:property name="j4_velocity"          value="3.0"/>
+
+  <!-- End-effector gripper/tool (joint_5 roll + tool_link + prismatic fingers) -->
+  <xacro:property name="j5_lower"             value="-3.14159"/>
+  <xacro:property name="j5_upper"             value="3.14159"/>
+  <xacro:property name="j5_effort"            value="15.0"/>
+  <xacro:property name="j5_velocity"          value="3.5"/>
+  <xacro:property name="tool_palm_x"          value="0.056"/>
+  <xacro:property name="tool_palm_y"          value="0.080"/>
+  <xacro:property name="tool_palm_z"          value="0.024"/>
+  <xacro:property name="tool_palm_mass"       value="0.30"/>
+  <xacro:property name="tool_finger_x"        value="0.024"/>
+  <xacro:property name="tool_finger_y"        value="0.012"/>
+  <xacro:property name="tool_finger_z"        value="0.076"/>
+  <xacro:property name="tool_finger_mass"     value="0.075"/>
+  <xacro:property name="tool_finger_offset_y" value="0.021"/>
+  <xacro:property name="tool_total_length"    value="0.100"/>
+  <xacro:property name="gripper_lower"        value="-0.014"/>
+  <xacro:property name="gripper_upper"        value="0.013"/>
+  <xacro:property name="gripper_effort"       value="20.0"/>
+  <xacro:property name="gripper_velocity"     value="0.05"/>
+  <xacro:property name="gripper_damping"      value="0.5"/>
+  <xacro:property name="gripper_friction"     value="0.1"/>
+
+  <!-- Joint dynamics defaults -->
+  <xacro:property name="joint_damping"        value="0.7"/>
+  <xacro:property name="joint_friction"       value="0.2"/>
+
+  <!-- ======================================================================= -->
+  <!-- Reusable inertial tensor macros                                         -->
+  <!-- ======================================================================= -->
+
+  <!-- Solid cylinder aligned along local Z-axis -->
+  <xacro:macro name="cylinder_inertial" params="mass radius length *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${(1.0 / 12.0) * mass * (3.0 * radius * radius + length * length)}"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="${(1.0 / 12.0) * mass * (3.0 * radius * radius + length * length)}"
+        iyz="0.0"
+        izz="${0.5 * mass * radius * radius}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Solid rectangular box with dimensions (x, y, z) -->
+  <xacro:macro name="box_inertial" params="mass x y z *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${mass}"/>
+      <inertia
+        ixx="${(1.0 / 12.0) * mass * (y * y + z * z)}"
+        ixy="0.0"
+        ixz="0.0"
+        iyy="${(1.0 / 12.0) * mass * (x * x + z * z)}"
+        iyz="0.0"
+        izz="${(1.0 / 12.0) * mass * (x * x + y * y)}"/>
+    </inertial>
+  </xacro:macro>
+
+</robot>

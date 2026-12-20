@@ -1,0 +1,148 @@
+# ==========================================
+# ROS 2 / colcon build artifacts
+# ==========================================
+build/
+install/
+log/
+
+# C / C++ compiled files and CMake cache
+*.o
+*.so
+*.a
+*.out
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Python bytecode and packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# ROS bag recordings (optional, remove if tracking small test bags)
+*.bag
+*.db3
+*.mcap
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.#*
+CMakeLists.txt.user
+qtcreator-*
+*.user
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+
+# ==========================================
+# C++ & Build Systems (CMake, Make, etc.)
+# ==========================================
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Linker & Debugger files
+*.ilk
+*.pdb
+*.dwo
+
+# Compiled Dynamic & Static libraries
+*.so
+*.so.*
+*.dylib
+*.dll
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Build directories & CMake
+[Bb]uild/
+[Bb]uild-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+
+# ==========================================
+# Python
+# ==========================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Distribution / packaging
+dist/
+*.egg-info/
+*.egg
+*.whl
+.eggs/
+develop-eggs/
+sdist/
+wheels/
+
+# Testing, Linting & Type Checking caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# IDEs & OS Files
+# ==========================================
+# VS Code & JetBrains (CLion / PyCharm)
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS & Windows
+.DS_Store
+Thumbs.db

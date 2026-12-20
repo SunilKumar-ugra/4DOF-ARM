@@ -1,0 +1,55 @@
+
+
+===================================================================================
+# 1. Source ROS 2 (use 'iron' instead of 'humble' if running ROS 2 Iron)
+source /opt/ros/humble/setup.bash
+
+# 2. Place arm_4dof_description inside a colcon workspace src/ folder
+mkdir -p ~/arm_ws/src
+cp -r /home/sunil/ros-arm/ROS2_URDF_4DOF_Arm_StudentName/arm_4dof_description ~/arm_ws/src/
+
+# 3. Install dependencies (optional safety check) and build
+cd ~/arm_ws
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --packages-select arm_4dof_description --symlink-install
+
+# 4. Source the overlay workspace
+source ~/arm_ws/install/setup.bash
+
+
+===================================================================================
+
+ros2 run xacro xacro \
+  ~/ros-arm/arm_ws/install/arm_4dof_description/share/arm_4dof_description/urdf/arm_4dof.urdf.xacro \
+  >  ~/ros-arm/arm_ws/src/arm_4dof_description/urdf/arm_4dof.urdf
+
+or 
+
+ros2 run xacro xacro ~/ros-arm/arm_ws/src/arm_4dof_description/urdf/arm_4dof.urdf.xacro \
+> ~/ros-arm/arm_ws/src/arm_4dof_description/urdf/arm_4dof.urdf
+
+
+check_urdf  ~/ros-arm/arm_ws/src/arm_4dof_description/urdf/arm_4dof.urdf
+
+# Optional: export kinematic graph PDF (from liburdfdom-tools)
+urdf_to_graphviz ~/ros-arm/arm_ws/src/arm_4dof_description/urdf/arm_4dof.urdf ~/ros-arm/arm_ws/src/arm_4dof_description/urdf/arm_4dof_graph
+
+===================================================================================
+ros2 launch arm_4dof_description display_arm.launch.py
+
+
+===================================================================================
+# run in New Terminal 
+# Verify active nodes and published joint states
+ros2 node list
+ros2 topic echo /joint_states --once
+
+# Inspect live base_link -> tool_link transform
+ros2 run tf2_ros tf2_echo base_link tool_link
+
+# Inspect static transforms (tool_joint: link_4 -> tool_link)
+ros2 topic echo /tf_static --once
+
+# Capture and export the TF tree PDF (writes frames_<timestamp>.pdf)
+ros2 run tf2_tools view_frames
+===================================================================================

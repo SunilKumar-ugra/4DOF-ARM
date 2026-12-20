@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Industrial color palette for the 4-DOF arm -->
+  <material name="arm_dark_grey">
+    <color rgba="0.18 0.20 0.22 1.0"/>
+  </material>
+
+  <material name="arm_cast_iron">
+    <color rgba="0.28 0.30 0.33 1.0"/>
+  </material>
+
+  <material name="arm_industrial_orange">
+    <color rgba="0.92 0.38 0.06 1.0"/>
+  </material>
+
+  <material name="arm_brushed_aluminum">
+    <color rgba="0.72 0.75 0.78 1.0"/>
+  </material>
+
+  <material name="arm_steel_accent">
+    <color rgba="0.45 0.48 0.52 1.0"/>
+  </material>
+
+</robot>

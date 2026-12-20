@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<robot name="arm_4dof" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Optional namespace prefix for multi-arm deployments -->
+  <xacro:arg name="prefix" default=""/>
+  <xacro:property name="pfx" value="$(arg prefix)"/>
+
+  <!-- Include modular Xacro definitions -->
+  <xacro:include filename="$(find arm_4dof_description)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find arm_4dof_description)/urdf/arm_properties.xacro"/>
+  <xacro:include filename="$(find arm_4dof_description)/urdf/arm_base.xacro"/>
+  <xacro:include filename="$(find arm_4dof_description)/urdf/arm_links.xacro"/>
+  <xacro:include filename="$(find arm_4dof_description)/urdf/arm_gripper.xacro"/>
+
+  <!-- 1. Base pedestal (base_link) + Waist yaw (joint_1) + Turret (link_1) -->
+  <xacro:arm_base_assembly prefix="${pfx}"/>
+
+  <!-- 2. Shoulder pitch (joint_2) + Upper arm (link_2) -->
+  <xacro:arm_revolute_segment
+    joint_name="${pfx}joint_2"
+    parent_link="${pfx}link_1"
+    child_link="${pfx}link_2"
+    origin_xyz="0 0 ${link1_total_height}"
+    axis_xyz="0 1 0"
+    lower="${j2_lower}"
+    upper="${j2_upper}"
+    effort="${j2_effort}"
+    velocity="${j2_velocity}"
+    length="${link2_length}"
+    radius="${link2_radius}"
+    hub_radius="${link2_hub_radius}"
+    hub_width="${link2_hub_width}"
+    mass="${link2_mass}"
+    beam_material="arm_industrial_orange"/>
+
+  <!-- 3. Elbow pitch (joint_3) + Forearm (link_3) -->
+  <xacro:arm_revolute_segment
+    joint_name="${pfx}joint_3"
+    parent_link="${pfx}link_2"
+    child_link="${pfx}link_3"
+    origin_xyz="0 0 ${link2_length}"
+    axis_xyz="0 1 0"
+    lower="${j3_lower}"
+    upper="${j3_upper}"
+    effort="${j3_effort}"
+    velocity="${j3_velocity}"
+    length="${link3_length}"
+    radius="${link3_radius}"
+    hub_radius="${link3_hub_radius}"
+    hub_width="${link3_hub_width}"
+    mass="${link3_mass}"
+    beam_material="arm_industrial_orange"/>
+
+  <!-- 4. Wrist pitch (joint_4) + Wrist adapter & flange (link_4) -->
+  <xacro:arm_revolute_segment
+    joint_name="${pfx}joint_4"
+    parent_link="${pfx}link_3"
+    child_link="${pfx}link_4"
+    origin_xyz="0 0 ${link3_length}"
+    axis_xyz="0 1 0"
+    lower="${j4_lower}"
+    upper="${j4_upper}"
+    effort="${j4_effort}"
+    velocity="${j4_velocity}"
+    length="${link4_length}"
+    radius="${link4_radius}"
+    hub_radius="${link4_hub_radius}"
+    hub_width="${link4_hub_width}"
+    mass="${link4_mass}"
+    beam_material="arm_cast_iron"
+    has_flange="true"
+    flange_height="${link4_flange_height}"
+    flange_radius="${link4_flange_radius}"/>
+
+  <!-- 5. Gripper roll joint (joint_5) + Gripper assembly (tool_link) -->
+  <xacro:arm_tool_assembly
+    prefix="${pfx}"
+    joint_name="joint_5"
+    parent_link="${pfx}link_4"
+    attach_z="${link4_length}"/>
+
+</robot>

@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ======================================================================= -->
+  <!-- Reusable macro generating a revolute joint and its articulated arm link -->
+  <!-- ======================================================================= -->
+  <xacro:macro name="arm_revolute_segment"
+    params="joint_name parent_link child_link origin_xyz origin_rpy:='0 0 0'
+            axis_xyz lower upper effort velocity
+            length radius hub_radius hub_width mass
+            beam_material:='arm_industrial_orange'
+            has_flange:=false flange_height:=0.0 flange_radius:=0.0">
+
+    <joint name="${joint_name}" type="revolute">
+      <parent link="${parent_link}"/>
+      <child link="${child_link}"/>
+      <origin xyz="${origin_xyz}" rpy="${origin_rpy}"/>
+      <axis xyz="${axis_xyz}"/>
+      <limit lower="${lower}" upper="${upper}" effort="${effort}" velocity="${velocity}"/>
+      <dynamics damping="${joint_damping}" friction="${joint_friction}"/>
+    </joint>
+
+    <link name="${child_link}">
+      <xacro:cylinder_inertial
+        mass="${mass}"
+        radius="${radius}"
+        length="${length}">
+        <origin xyz="0 0 ${length / 2.0}" rpy="0 0 0"/>
+      </xacro:cylinder_inertial>
+
+      <!-- Visual: proximal joint housing drum oriented along local Y -->
+      <visual>
+        <origin xyz="0 0 0" rpy="${half_pi} 0 0"/>
+        <geometry>
+          <cylinder radius="${hub_radius}" length="${hub_width}"/>
+        </geometry>
+        <material name="arm_dark_grey"/>
+      </visual>
+
+      <!-- Visual: structural cylindrical arm segment along +Z -->
+      <visual>
+        <origin xyz="0 0 ${(length - flange_height) / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${radius}" length="${length - flange_height}"/>
+        </geometry>
+        <material name="${beam_material}"/>
+      </visual>
+
+      <!-- Optional distal tool/wrist mounting flange -->
+      <xacro:if value="${has_flange}">
+        <visual>
+          <origin xyz="0 0 ${length - flange_height / 2.0}" rpy="0 0 0"/>
+          <geometry>
+            <cylinder radius="${flange_radius}" length="${flange_height}"/>
+          </geometry>
+          <material name="arm_brushed_aluminum"/>
+        </visual>
+      </xacro:if>
+
+      <!-- Collision: proximal joint hub + structural beam -->
+      <collision>
+        <origin xyz="0 0 0" rpy="${half_pi} 0 0"/>
+        <geometry>
+          <cylinder radius="${hub_radius}" length="${hub_width}"/>
+        </geometry>
+      </collision>
+
+      <collision>
+        <origin xyz="0 0 ${(length - flange_height) / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${radius}" length="${length - flange_height}"/>
+        </geometry>
+      </collision>
+
+      <xacro:if value="${has_flange}">
+        <collision>
+          <origin xyz="0 0 ${length - flange_height / 2.0}" rpy="0 0 0"/>
+          <geometry>
+            <cylinder radius="${flange_radius}" length="${flange_height}"/>
+          </geometry>
+        </collision>
+      </xacro:if>
+    </link>
+
+  </xacro:macro>
+
+</robot>

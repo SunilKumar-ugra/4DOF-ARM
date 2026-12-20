@@ -1,0 +1,115 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ======================================================================= -->
+  <!-- Base Pedestal (base_link), Waist Yaw Joint (joint_1), and Turret (link_1) -->
+  <!-- ======================================================================= -->
+  <xacro:macro name="arm_base_assembly" params="prefix:=''">
+
+    <!-- Fixed pedestal base_link resting on z = 0 -->
+    <link name="${prefix}base_link">
+      <xacro:cylinder_inertial
+        mass="${base_mass}"
+        radius="${base_column_radius}"
+        length="${base_total_height}">
+        <origin xyz="0 0 ${base_total_height / 2.0}" rpy="0 0 0"/>
+      </xacro:cylinder_inertial>
+
+      <!-- Visual: lower mounting flange + main column + upper slewing collar -->
+      <visual>
+        <origin xyz="0 0 ${base_flange_height / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${base_flange_radius}" length="${base_flange_height}"/>
+        </geometry>
+        <material name="arm_dark_grey"/>
+      </visual>
+
+      <visual>
+        <origin xyz="0 0 ${base_flange_height + base_column_height / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${base_column_radius}" length="${base_column_height}"/>
+        </geometry>
+        <material name="arm_cast_iron"/>
+      </visual>
+
+      <visual>
+        <origin xyz="0 0 ${base_flange_height + base_column_height + base_collar_height / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${base_collar_radius}" length="${base_collar_height}"/>
+        </geometry>
+        <material name="arm_steel_accent"/>
+      </visual>
+
+      <!-- Collision: matching flange + column envelope -->
+      <collision>
+        <origin xyz="0 0 ${base_flange_height / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${base_flange_radius}" length="${base_flange_height}"/>
+        </geometry>
+      </collision>
+
+      <collision>
+        <origin xyz="0 0 ${base_flange_height + (base_column_height + base_collar_height) / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${base_collar_radius}" length="${base_column_height + base_collar_height}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Joint 1: Waist yaw revolute joint (+Z axis) -->
+    <joint name="${prefix}joint_1" type="revolute">
+      <parent link="${prefix}base_link"/>
+      <child link="${prefix}link_1"/>
+      <origin xyz="0 0 ${base_total_height}" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit
+        lower="${j1_lower}"
+        upper="${j1_upper}"
+        effort="${j1_effort}"
+        velocity="${j1_velocity}"/>
+      <dynamics damping="${joint_damping}" friction="${joint_friction}"/>
+    </joint>
+
+    <!-- Link 1: Rotating waist turret and shoulder support neck -->
+    <link name="${prefix}link_1">
+      <xacro:cylinder_inertial
+        mass="${link1_mass}"
+        radius="${link1_turret_radius}"
+        length="${link1_total_height}">
+        <origin xyz="0 0 ${link1_total_height / 2.0}" rpy="0 0 0"/>
+      </xacro:cylinder_inertial>
+
+      <visual>
+        <origin xyz="0 0 ${link1_turret_height / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${link1_turret_radius}" length="${link1_turret_height}"/>
+        </geometry>
+        <material name="arm_industrial_orange"/>
+      </visual>
+
+      <visual>
+        <origin xyz="0 0 ${link1_turret_height + link1_neck_height / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${link1_neck_radius}" length="${link1_neck_height}"/>
+        </geometry>
+        <material name="arm_dark_grey"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 ${link1_turret_height / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${link1_turret_radius}" length="${link1_turret_height}"/>
+        </geometry>
+      </collision>
+
+      <collision>
+        <origin xyz="0 0 ${link1_turret_height + link1_neck_height / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${link1_neck_radius}" length="${link1_neck_height}"/>
+        </geometry>
+      </collision>
+    </link>
+
+  </xacro:macro>
+
+</robot>

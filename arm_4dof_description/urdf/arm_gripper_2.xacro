@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ======================================================================= -->
+  <!-- Reusable prismatic parallel-jaw finger macro                            -->
+  <!-- ======================================================================= -->
+  <xacro:macro name="arm_tool_finger"
+    params="prefix:='' side sign parent_link use_mimic:=false mimic_joint:=''">
+
+    <joint name="${prefix}gripper_${side}_finger_joint" type="prismatic">
+      <parent link="${parent_link}"/>
+      <child link="${prefix}gripper_${side}_finger_link"/>
+      <origin xyz="0 ${sign * tool_finger_offset_y} ${tool_palm_z}" rpy="0 0 0"/>
+      <axis xyz="0 ${sign} 0"/>
+      <limit
+        lower="${gripper_lower}"
+        upper="${gripper_upper}"
+        effort="${gripper_effort}"
+        velocity="${gripper_velocity}"/>
+      <dynamics damping="${gripper_damping}" friction="${gripper_friction}"/>
+      <xacro:if value="${use_mimic}">
+        <mimic joint="${mimic_joint}" multiplier="1.0" offset="0.0"/>
+      </xacro:if>
+    </joint>
+
+    <link name="${prefix}gripper_${side}_finger_link">
+      <xacro:box_inertial
+        mass="${tool_finger_mass}"
+        x="${tool_finger_x}"
+        y="${tool_finger_y}"
+        z="${tool_finger_z}">
+        <origin xyz="0 0 ${tool_finger_z / 2.0}" rpy="0 0 0"/>
+      </xacro:box_inertial>
+
+      <visual>
+        <origin xyz="0 0 ${tool_finger_z / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${tool_finger_x} ${tool_finger_y} ${tool_finger_z}"/>
+        </geometry>
+        <material name="arm_brushed_aluminum"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 ${tool_finger_z / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${tool_finger_x} ${tool_finger_y} ${tool_finger_z}"/>
+        </geometry>
+      </collision>
+    </link>
+
+  </xacro:macro>
+
+  <!-- ======================================================================= -->
+  <!-- Gripper Roll Joint (joint_5), Palm (tool_link), and Moving Jaws         -->
+  <!-- ======================================================================= -->
+  <xacro:macro name="arm_tool_assembly" params="prefix:='' joint_name:='joint_5' parent_link attach_z">
+
+    <joint name="${prefix}${joint_name}" type="revolute">
+      <parent link="${parent_link}"/>
+      <child link="${prefix}tool_link"/>
+      <origin xyz="0 0 ${attach_z}" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit
+        lower="${j5_lower}"
+        upper="${j5_upper}"
+        effort="${j5_effort}"
+        velocity="${j5_velocity}"/>
+      <dynamics damping="${joint_damping}" friction="${joint_friction}"/>
+    </joint>
+
+    <link name="${prefix}tool_link">
+      <xacro:box_inertial
+        mass="${tool_palm_mass}"
+        x="${tool_palm_x}"
+        y="${tool_palm_y}"
+        z="${tool_palm_z}">
+        <origin xyz="0 0 ${tool_palm_z / 2.0}" rpy="0 0 0"/>
+      </xacro:box_inertial>
+
+      <!-- Visual: gripper palm housing -->
+      <visual>
+        <origin xyz="0 0 ${tool_palm_z / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${tool_palm_x} ${tool_palm_y} ${tool_palm_z}"/>
+        </geometry>
+        <material name="arm_dark_grey"/>
+      </visual>
+
+      <!-- Collision: gripper palm housing -->
+      <collision>
+        <origin xyz="0 0 ${tool_palm_z / 2.0}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${tool_palm_x} ${tool_palm_y} ${tool_palm_z}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Left (+Y) actuated prismatic finger -->
+    <xacro:arm_tool_finger
+      prefix="${prefix}"
+      side="left"
+      sign="${1.0}"
+      parent_link="${prefix}tool_link"/>
+
+    <!-- Right (-Y) symmetric mimic prismatic finger -->
+    <xacro:arm_tool_finger
+      prefix="${prefix}"
+      side="right"
+      sign="${-1.0}"
+      parent_link="${prefix}tool_link"
+      use_mimic="true"
+      mimic_joint="${prefix}gripper_left_finger_joint"/>
+
+  </xacro:macro>
+
+</robot>
